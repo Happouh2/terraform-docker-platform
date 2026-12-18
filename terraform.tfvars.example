@@ -1,0 +1,5 @@
+# Copy this file to terraform.tfvars and change the numbers.
+# terraform.tfvars stays out of Git (see .gitignore), because in real
+# projects it is where secrets end up.
+dev_web_count = 2
+dev_port      = 8090

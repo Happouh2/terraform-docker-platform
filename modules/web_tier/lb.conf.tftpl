@@ -1,0 +1,24 @@
+upstream web {
+    # Shared memory, so all of nginx's workers take turns together.
+    zone web 64k;
+    # Ask Docker's DNS for each server's address every 5 seconds.
+    resolver 127.0.0.11 valid=5s ipv6=off;
+%{ for s in servers ~}
+    server ${s}:80 resolve;
+%{ endfor ~}
+}
+
+server {
+    listen 80;
+
+    location / {
+        proxy_pass http://web;
+        proxy_connect_timeout 2s;
+        # Don't hide a broken server by quietly trying the next one.
+        proxy_next_upstream off;
+    }
+
+    location = /health {
+        return 200 "ok\n";
+    }
+}

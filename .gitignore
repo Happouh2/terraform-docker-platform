@@ -1,0 +1,26 @@
+# Terraform's working folder (the downloaded provider lives here)
+.terraform/
+
+# State files hold every setting in plain text, passwords included
+*.tfstate
+*.tfstate.*
+
+# Variable files: in real projects, secrets end up here. The example stays.
+*.tfvars
+!*.tfvars.example
+
+# Crash logs, saved plans and override files
+crash.log
+crash.*.log
+*.tfplan
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Keys and secret files
+.env
+*.env
+*.pem
+id_*
+!*.pub
